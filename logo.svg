@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
+  <defs>
+    <linearGradient id="skyGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.9" />
+      <stop offset="30%" stop-color="#8b5cf6" stop-opacity="0.9" />
+      <stop offset="60%" stop-color="#f43f5e" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#f97316" stop-opacity="0.9" />
+    </linearGradient>
+    
+    <filter id="watercolorFilter">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="3" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="8" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </defs>
+
+  <!-- Background Circle -->
+  <circle cx="250" cy="250" r="230" fill="white" stroke="#1e293b" stroke-width="4" />
+
+  <!-- Watercolor Splash Masked by Circle Area approx -->
+  <path d="M50 250 Q 150 100 250 150 Q 350 200 450 250 L 450 350 Q 350 400 250 380 Q 150 360 50 350 Z" 
+        fill="url(#skyGradient)" filter="url(#watercolorFilter)" opacity="0.25" />
+
+  <!-- Skyline Silhouette -->
+  <g transform="translate(0, 10)" fill="#1e293b">
+     <!-- Buildings -->
+     <path d="M100 320 L100 240 L130 220 L160 240 L160 320 Z" />
+     <path d="M165 320 L165 190 L205 170 L245 190 L245 320 Z" /> <!-- Tallest -->
+     <path d="M250 320 L250 210 L290 195 L330 210 L330 320 Z" />
+     <!-- Lighthouse -->
+     <rect x="360" y="200" width="20" height="120" />
+     <path d="M350 320 L390 320 L385 200 L355 200 Z" />
+     <path d="M370 180 L355 200 L385 200 Z" />
+     <circle cx="370" cy="185" r="4" fill="#f97316" />
+  </g>
+
+  <!-- Text (Using standard fonts to avoid blocking) -->
+  <text x="250" y="400" font-family="Brush Script MT, cursive" font-size="60" fill="#1e293b" text-anchor="middle" font-weight="bold">Stay on the Bay</text>
+</svg>
